@@ -53,12 +53,12 @@ export default function HomePage() {
       </nav>
 
       <section className="landing-hero">
-        <div className="hero-subtitle">Write, send &amp;</div>
+        <p className="eyebrow">Write what you never said</p>
         <h1 className="hero-title">Let It Go</h1>
         <p className="hero-p">
-          Some things never get said. Here you can finally say them. Write to the
-          person you cannot reach, send it, and set it free. Nobody receives it.
-          It is only for you.
+          Some things never get said. Here you can finally say them. Write to
+          the person you cannot reach, send it, and set it free. Nobody
+          receives it. It is only for you.
         </p>
         <div className="hero-cta">
           <button className="cta-button cta-large" onClick={() => openAuth(false)}>
@@ -70,30 +70,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="landing-section">
-        <h2 className="landing-heading">A place to empty your heart</h2>
-        <p className="hero-p">
-          Not everything can be said out loud to the person it is meant for.
-          Let It Go gives those words somewhere to go, so you can put them
-          down and move forward.
-        </p>
-      </section>
-
-      <section className="landing-section">
-        <h2 className="landing-heading">How it works</h2>
-        <div className="landing-steps">
-          {steps.map((s, i) => (
-            <div key={s.title} className="landing-card">
-              <span className="landing-step-number">{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </div>
-          ))}
+      <section className="landing-section landing-intro">
+        <p className="eyebrow">The idea</p>
+        <div className="landing-split">
+          <h2 className="landing-heading">A place to empty your heart</h2>
+          <p className="landing-lede">
+            Not everything can be said out loud to the person it is meant for.
+            Let It Go gives those words somewhere to go, so you can put them
+            down and move forward.
+          </p>
         </div>
       </section>
 
+      <section className="landing-section">
+        <p className="eyebrow">How it works</p>
+        <h2 className="landing-heading">A small ritual, in three parts</h2>
+        <ol className="landing-steps">
+          {steps.map((s, i) => (
+            <li key={s.title} className="landing-step">
+              <span className="landing-step-number">0{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="landing-section landing-auth" ref={authRef} id="auth">
-        <h2 className="landing-heading">Ready when you are</h2>
+        <div className="landing-auth-copy">
+          <p className="eyebrow">Begin</p>
+          <h2 className="landing-heading">Ready when you are</h2>
+          <p className="landing-lede">
+            Create an account to keep your letters private. No email needed,
+            and nothing is ever sent to the person you write to.
+          </p>
+        </div>
         <AuthForm isLogin={isLogin} onToggle={setIsLogin} />
       </section>
 
